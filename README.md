@@ -1,5 +1,7 @@
 # NEMO x402 Micro-Services Gateway
 
+[![MCPTRY](https://mcptry.com/badge/io.github.floortomproductions-droid/agentx-x402-gateway.svg)](https://mcptry.com/servers/io.github.floortomproductions-droid/agentx-x402-gateway)
+
 **35 routes / 34 services** — pay-per-call data services for AI agents, served from **agentx.sale**.
 
 Settle in **x402 USDC (Base first, Solana also accepted)**, IETF **MPP** (stablecoin), or **Stripe cards on $1+ routes**. Every paid call returns an on-chain-settled Payment-Receipt.
