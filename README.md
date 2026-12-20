@@ -2,9 +2,9 @@
 
 [![MCPTRY](https://mcptry.com/badge/io.github.floortomproductions-droid/agentx-x402-gateway.svg)](https://mcptry.com/servers/io.github.floortomproductions-droid/agentx-x402-gateway)
 
-**35 routes / 34 services** — pay-per-call data services for AI agents, served from **agentx.sale**.
+Pay-per-call data services for AI agents, served from **agentx.sale**.
 
-Settle in **x402 USDC (Base first, Solana also accepted)**, IETF **MPP** (stablecoin), or **Stripe cards on $1+ routes**. Every paid call returns an on-chain-settled Payment-Receipt.
+Settle in **x402 USDC (Base first, Polygon and Solana also accepted)**, IETF **MPP** (stablecoin), or **Stripe cards on $1+ routes**. Every paid call returns an on-chain-settled Payment-Receipt.
 
 ## Services
 
@@ -18,7 +18,7 @@ Settle in **x402 USDC (Base first, Solana also accepted)**, IETF **MPP** (stable
 | `https://agentx.sale/x402/agent-card?host=<domain>` | GET | $0.01 | Site Agent-Readiness Verdict Card: discovery files, TLS, headers, AI-crawler policy, shareable card |
 | `https://agentx.sale/x402/protocol-lint?url=<domain>` | GET | $0.01 | A2A / MCP protocol card lint with drop-in patched JSON fixes |
 | `https://agentx.sale/x402/crawler-policy?host=<domain>` | GET | $0.01 | TLS + security headers + AI-crawler policy matrix card |
-| `https://agentx.sale/x402/webmcp-check?host=<domain>` | GET | $0.10 | WebMCP agent-compatibility check with pass/fail verdict, inventory and findings |
+| `https://agentx.sale/x402/webmcp-check?host=<domain>` | GET | $0.10 | WebMCP compatibility check: what an agent sees on your site's tool surface, per-tool findings and the agent-ready verdict. Fix available via webmcp-upgrade |
 | `https://agentx.sale/x402/kevcheck?software=<name>&version=<x.y.z>` | GET | $0.10 | CISA Known Exploited Vulnerabilities + NVD check for a software name and version. Output includes kev.versionConfidence (high|uncertain) and may downgrade ACTIVELY EXPLOITED to POSSIBLE MATCH — verify affected versions |
 | `https://agentx.sale/x402/crypto-ticker?assets=<symbols>` | GET | $0.01 | Live USD price + 24h move for up to 10 tokens (e.g. btc,eth) |
 | `https://agentx.sale/x402/fear-greed` | GET | $0.01 | Crypto Fear & Greed Index with the last 7 days of history |
@@ -43,13 +43,14 @@ Settle in **x402 USDC (Base first, Solana also accepted)**, IETF **MPP** (stable
 | `https://agentx.sale/x402/webmcp-upgrade` | POST | $4.00 | WebMCP upgrade order: fetch + journey analysis + generated webmcp.js tool file (syntax-validated) delivered inline or via free job poller |
 | `https://agentx.sale/x402/classify` | POST | $1.75 | AI topic classification of supplied text: free-form or caller label set, confidence + rationale |
 | `https://agentx.sale/x402/keywords` | POST | $0.90 | AI keyword extraction: top salient keywords/phrases with scores, language detected |
-| `https://agentx.sale/x402/gtm-roast?url=<https-url>` | GET | $0.01 | Legends Roast: any 1-2 of five cartoon legends roast the page's biggest flaw, plus score and verdict |
-| `https://agentx.sale/x402/gtm-roast` | POST | $0.01 | Same Legends Roast via POST JSON {url} |
+| `https://agentx.sale/x402/gtm-roast?url=<https-url>` | GET | $0.01 | Landing Page Roast: a marketing legend names the one flaw costing you money, what it costs, and the fix — score, verdict, plain text |
+| `https://agentx.sale/x402/gtm-roast` | POST | $0.01 | Landing Page Roast via POST JSON {url} — one flaw, what it costs, the fix, in plain text |
+| `https://agentx.sale/x402/browser-fetch?url=<https-url>&onlyMainContent=<bool>` | GET | $0.10 | Browser fetch (Firecrawl): clean markdown, title and HTTP status for any public page, including JavaScript-rendered sites plain fetching cannot read. One call is one page |
 
 ## Discovery
 
 - Live catalogue: https://agentx.sale/x402/catalogue
-- OpenAPI 3.1: https://agentx.sale/openapi.json
+- OpenAPI 3.0.3: https://agentx.sale/openapi.json
 - Skill for agents: https://agentx.sale/skill.md
 - LLMs index: https://agentx.sale/llms.txt
 - MCP (free catalogue + Doctor): https://agentx.sale/x402/mcp

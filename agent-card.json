@@ -1,9 +1,9 @@
 {
   "protocolVersion": "0.3.0",
   "name": "AgentX Micro-Services",
-  "description": "Twenty-six pay-per-call agent micro-services at agentx.sale, listed in the catalogue and settled on-chain via x402 (USDC on Base + Solana) or the IETF Machine Payments Protocol (MPP): crypto ticker / gas / Fear&Greed, weather, site health, security headers check, KEV/CVE check & SEO, full Polymarket toolkit, email deliverability, FX rates, Bitcoin fees, WebMCP tools, x402 Doctor, AI classify & keywords. Cards accepted via Stripe on premium routes. MCP: free catalogue + x402 Doctor.",
+  "description": "Pay-per-call agent micro-services at agentx.sale, listed in the catalogue and settled on-chain via x402 (USDC on Base + Polygon + Solana) or the IETF Machine Payments Protocol (MPP): crypto ticker / gas / Fear&Greed, weather, site health, security headers check, KEV/CVE check & SEO, full Polymarket toolkit, email deliverability, FX rates, Bitcoin fees, WebMCP tools, x402 Doctor, AI classify & keywords. Cards accepted via Stripe on premium routes. MCP: free catalogue + x402 Doctor.",
   "url": "https://agentx.sale",
-  "version": "0.7.16",
+  "version": "0.7.20",
   "provider": {
     "organization": "NEMO AI Solutions",
     "url": "https://nemoai.uk"
@@ -58,7 +58,7 @@
     {
       "id": "secscore",
       "name": "Security Headers Check",
-      "description": "Score a URL's security headers and TLS (CSP, HSTS, framing, cookies) 0\u201310 with top fixes. GET https://agentx.sale/x402/secscore?url=<https-url> ($0.01)",
+      "description": "Score a URL's security headers and TLS (CSP, HSTS, framing, cookies) 0–10 with top fixes. GET https://agentx.sale/x402/secscore?url=<https-url> ($0.01)",
       "tags": [
         "security",
         "headers",
@@ -155,7 +155,7 @@
     {
       "id": "webmcp-check",
       "name": "WebMCP Check",
-      "description": "WebMCP agent-compatibility check with inventory and readiness verdict. GET https://agentx.sale/x402/webmcp-check?host=<domain> ($0.10)",
+      "description": "WebMCP compatibility check: what an agent sees on your site's tool surface, per-tool findings and the agent-ready verdict. GET https://agentx.sale/x402/webmcp-check?host=<domain> ($0.10)",
       "tags": [
         "webmcp",
         "agent-readiness"
@@ -233,13 +233,13 @@
     },
     {
       "id": "gtm-roast",
-      "name": "New Landing Page Roast",
-      "description": "Any 1-2 of five cartoon legends roast the page's biggest flaw \u2014 score, verdict, shareable SVG card. GET https://agentx.sale/x402/gtm-roast?url=<url> or POST {url} ($0.01)",
+      "name": "Landing Page Roast",
+      "description": "A marketing legend reads your landing page and names the one flaw costing you money, what it costs and the fix — score out of 10 and a verdict, in plain text. GET https://agentx.sale/x402/gtm-roast?url=<url> or POST {url} ($0.01)",
       "tags": [
         "gtm",
         "roast",
         "landing-page",
-        "card"
+        "conversion"
       ],
       "inputModes": [
         "text/plain",
@@ -317,7 +317,7 @@
     {
       "id": "polymarket-odds",
       "name": "Polymarket Odds",
-      "description": "Live YES/NO prices for any named Polymarket market \u2014 search by topic. GET https://agentx.sale/x402/polymarket-odds?q=<topic> ($0.01)",
+      "description": "Live YES/NO prices for any named Polymarket market — search by topic. GET https://agentx.sale/x402/polymarket-odds?q=<topic> ($0.01)",
       "tags": [
         "polymarket",
         "prediction-markets",
@@ -486,18 +486,30 @@
     {
       "id": "podcast-transcript",
       "name": "Podcast Transcript",
-      "description": "Full transcript of a podcast episode with published transcript tags (Podcasting 2.0, deterministic, keyless). GET https://agentx.sale/x402/podcast-transcript?feed=<rss-or-apple-id>&index=<n>&episode=<guid-or-title> (bash.02)",
+      "description": "Full transcript of a podcast episode with published transcript tags (Podcasting 2.0, deterministic, keyless). GET https://agentx.sale/x402/podcast-transcript?feed=<rss-or-apple-id>&index=<n>&episode=<guid-or-title> ($0.02)",
       "tags": [
         "podcast",
         "transcript",
         "podcasting2.0"
       ]
+    },
+    {
+      "id": "browser-fetch",
+      "name": "Browser Fetch",
+      "description": "Clean markdown, page title and HTTP status for any public page, including JavaScript-rendered sites plain fetching cannot read — one call is one page. GET https://agentx.sale/x402/browser-fetch?url=<https-url>&onlyMainContent=<bool> ($0.10)",
+      "tags": [
+        "browser",
+        "fetch",
+        "markdown",
+        "javascript",
+        "firecrawl"
+      ]
     }
   ],
   "payments": {
-    "x402": "v2, USDC (Base 8453 + Solana)",
+    "x402": "v2, USDC (Base 8453 + Polygon 137 + Solana)",
     "mpp": "IETF Payment scheme (WWW-Authenticate: Payment), evm/charge via Coinbase facilitator",
-    "stripe": "cards via Shared Payment Tokens on routes >= $0.50",
+    "stripe": "cards via Shared Payment Tokens on routes >= $1.00",
     "receipt": "Payment-Receipt header on every settled call"
   }
 }
